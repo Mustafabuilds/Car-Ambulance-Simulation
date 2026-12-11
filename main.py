@@ -1,6 +1,7 @@
 import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"]="1"
 import pygame
+from Graph import Nodes,Entrances,Destinations,Angles,Edges
 pygame.init()
 screen=pygame.display.set_mode((867,650))
 Graph_Frame=pygame.image.load("Graph_Frame/Graph_frame.png").convert_alpha()
@@ -13,25 +14,29 @@ dt=0
 # constants start
 FRAME_CHANGE_MS=100
 # constants end
-# Coordinates start
-Nodes={}
-Entrances={}
-Destinations={}
-Ambulance_Destination=()
-# Coordinates end
 Frame_CurrentMS=0
 Frame_Number=1
+Graph_Frame_ON=False
 while running:
+    temp_position=pygame.mouse.get_pos()
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             running=False
+        elif event.type==pygame.KEYDOWN:
+            if event.key==pygame.K_g:
+                if Graph_Frame_ON:
+                    Graph_Frame_ON=False
+                else:
+                    Graph_Frame_ON=True
+        elif event.type==pygame.MOUSEBUTTONDOWN:
+            print(temp_position[0]," ",temp_position[1])
     dt=clock.tick(60)
     Frame_CurrentMS+=dt
     if Frame_CurrentMS>=FRAME_CHANGE_MS:
         Frame_CurrentMS=0
         Frame_Number=(Frame_Number+1)%24
     screen.blit(Frames[Frame_Number],(0,0))
-    if(pygame.key.get_pressed()[pygame.K_g]):
+    if(Graph_Frame_ON):
         screen.blit(Graph_Frame,(0,0))
     pygame.display.flip()
 pygame.quit()
