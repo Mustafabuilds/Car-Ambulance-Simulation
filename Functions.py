@@ -45,3 +45,4 @@ def BFS(Start,Goal): #Returns a path
                 Came_From[Node_Neighbors[i]]=Node
                 Visited[Node_Neighbors[i]]=True #The value doesnt matter as discussed earlier
     return Generate_Path(Came_From,Start,Goal)
+

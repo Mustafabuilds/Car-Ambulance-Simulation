@@ -1,3 +1,4 @@
+import pygame 
 Nodes = {
     "A": (199, 118), "B": (440, 118), "C": (677, 118), "D": (787, 118),
     "E": (199, 269), "F": (440, 269), "G": (677, 269), "H": (787, 269),
@@ -147,4 +148,10 @@ Edges = {
     "E8->I": ('up_left', (-1, -0.767), (859, 515), (670, 370)),
 }
 
-Car_Names=[]
+Car_Textures=[
+    pygame.image.load("Textures/BlueCar.png").convert_alpha(),
+    pygame.image.load("Textures/RedCar.png").convert_alpha(),
+    pygame.image.load("Textures/WhiteCar.png").convert_alpha(),
+    pygame.image.load("Textures/YellowCar.png").convert_alpha()
+    ]
+Ambulance_Sprite=pygame.image.load("Textures/Ambulance.png").convert_alpha()
