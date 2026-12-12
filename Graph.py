@@ -18,8 +18,16 @@ Entrances = {
     "E9": (677, 649),  "E10": (440, 649), "E11": (199, 649),
     "E12": (0, 540),   "E13": (0, 118),
 }
-Angles = {  "up": 90,"left": 180,"right": 0,"down": 270,"up_right": 37, "up_left": 143,
-           "down_right": 323,"down_left": 217  }
+Angles = {
+    "up": 0,
+    "left": 90,
+    "down": 180,
+    "right": 270,
+    "up_right": 307,
+    "up_left": 53,
+    "down_right": 233,
+    "down_left": 127
+}
 Neighbors = {
     "A": ['E13', 'B', 'E1', 'F1'],
     "B": ['A', 'C', 'E2', 'F'],

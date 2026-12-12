@@ -16,8 +16,11 @@ for i in range(1,25,1):
 
 # Constants start
 FRAME_CHANGE_MS=100
-CARSPEED=0.20
-CAR_SPAWN_TIMER=2
+CARSPEED=0.05
+CAR_SPAWN_TIMER=0.3
+# This is the size of Ambulance,The largest vehicle and will be used for collision detection
+BOUNDARY_X=17
+BOUNDARY_Y=34
 # Constants end
 
 # Cars Start
@@ -29,11 +32,15 @@ class Cars:
         self.Current_Edge=f"{self.Path[0]}->{self.Path[1]}"
         self.i=0 #This basically store which edge car is on ,i and i+1
         self.Texture=random.choice(Car_Textures)
-        self.Rect=self.Texture.get_rect()
+        self.Rotated_Texture=pygame.transform.rotate(self.Texture,Angles[Edges[self.Current_Edge][0]])
+        self.Rect=self.Rotated_Texture.get_rect()
         self.Location=Edges[self.Current_Edge][2]
         self.Rect.center=(self.Location[0],self.Location[1])
         self.ReachedLocation=False
     def Collision(self,x,y,CarsDrawnCoords):
+        for i in range(len(CarsDrawnCoords)):
+             if(not(abs(CarsDrawnCoords[i][0]-x)>=BOUNDARY_X or abs(CarsDrawnCoords[i][1]-y)>=BOUNDARY_Y)):
+                  return True 
         return False
     def Update_Edge(self):
         if self.i==len(self.Path)-2:
@@ -42,14 +49,15 @@ class Cars:
             self.i=self.i+1
             self.Current_Edge=f"{self.Path[self.i]}->{self.Path[self.i+1]}"
             self.Location=Edges[self.Current_Edge][2]
+            self.Rotated_Texture=pygame.transform.rotate(self.Texture,Angles[Edges[self.Current_Edge][0]])
+            self.Rect=self.Rotated_Texture.get_rect()
             self.Rect.center=(round(self.Location[0]),round(self.Location[1]))
     def Update_Location(self,dt,CarsDrawnCords):
-        if self.Collision(self.Location[0]+(CARSPEED*dt),self.Location[1]+(CARSPEED*dt),CarsDrawnCords):
+        dx=(self.Location[0]+(Edges[self.Current_Edge][1][0]*(CARSPEED*dt)))
+        dy=(self.Location[1]+(Edges[self.Current_Edge][1][1]*(CARSPEED*dt)))
+        if self.Collision(dx,dy,CarsDrawnCords):
             return
-        self.Location=(
-                       (self.Location[0]+(Edges[self.Current_Edge][1][0]*(CARSPEED*dt))),
-                       (self.Location[1]+(Edges[self.Current_Edge][1][1]*(CARSPEED*dt)))
-                       )
+        self.Location=(dx,dy)
         self.Rect.center=(round(self.Location[0]),round(self.Location[1]))
         if Edges[self.Current_Edge][0]=="up":
             if self.Location[1]<=Edges[self.Current_Edge][3][1]:
@@ -76,7 +84,7 @@ class Cars:
                     if self.Location[0]>=Edges[self.Current_Edge][3][0] and self.Location[1]>=Edges[self.Current_Edge][3][1]:
                         self.Update_Edge()
     def Draw(self,screen):
-        screen.blit(self.Texture,self.Rect)
+        screen.blit(self.Rotated_Texture,self.Rect)
         return self.Location
     def Reached(self):
         return self.ReachedLocation
