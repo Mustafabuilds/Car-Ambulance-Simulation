@@ -1,7 +1,7 @@
 from collections import deque
 import random
 
-from Graph import Destinations,Entrances,Neighbors
+from Graph import Destinations,Entrances,Neighbors,Edges
 
 def Random_Destinations_Entrances(Spawned_Entrance):
     while True:
@@ -45,4 +45,6 @@ def BFS(Start,Goal): #Returns a path
                 Came_From[Node_Neighbors[i]]=Node
                 Visited[Node_Neighbors[i]]=True #The value doesnt matter as discussed earlier
     return Generate_Path(Came_From,Start,Goal)
+def Diagonal(x, y): 
+    return False    
 
