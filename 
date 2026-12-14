@@ -1,0 +1,28 @@
+Discovered flaws in intial logic so saving before Change
+
+Moved Class to a new file 
+Moved Constants to a new file
+Added rect in Graph.py which i plan for cooldown for spawning of cars in
+the entrances
+Discovered flaw that the collision logic is false,redid with bult in
+rectcollide(),Now discovered that several bugs are being caused by this
+logic 
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Your branch is up to date with 'origin/main'.
+#
+# Changes to be committed:
+#	new file:   Classes.py
+#	new file:   Constants.py
+#	modified:   Functions.py
+#	modified:   Graph.py
+#	modified:   Textures/Ambulance.png
+#	modified:   Textures/BlueCar.png
+#	new file:   Textures/GreenCar.png
+#	modified:   Textures/RedCar.png
+#	deleted:    Textures/WhiteCar.png
+#	modified:   Textures/YellowCar.png
+#	modified:   main.py
+#

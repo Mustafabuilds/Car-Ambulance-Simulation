@@ -163,18 +163,3 @@ Car_Textures=[
     pygame.image.load("Textures/YellowCar.png").convert_alpha()
     ]
 Ambulance_Sprite=pygame.image.load("Textures/Ambulance.png").convert_alpha()
-Entrance_Rects = [
-    pygame.Rect(199 - 8, 0 - 17, 17, 34),   # E1
-    pygame.Rect(440 - 8, 0 - 17, 17, 34),   # E2
-    pygame.Rect(677 - 8, 0 - 17, 17, 34),   # E3
-    pygame.Rect(787 - 8, 0 - 17, 17, 34),   # E4
-    pygame.Rect(866 - 17, 118 - 8, 34, 17), # E5
-    pygame.Rect(866 - 17, 269 - 8, 34, 17), # E6
-    pygame.Rect(866 - 17, 360 - 8, 34, 17), # E7
-    pygame.Rect(866 - 17, 505 - 8, 34, 17), # E8
-    pygame.Rect(677 - 8, 649 - 17, 17, 34), # E9
-    pygame.Rect(440 - 8, 649 - 17, 17, 34), # E10
-    pygame.Rect(199 - 8, 649 - 17, 17, 34), # E11
-    pygame.Rect(0 - 17, 540 - 8, 34, 17),   # E12
-    pygame.Rect(0 - 17, 118 - 8, 34, 17),   # E13
-]
