@@ -155,6 +155,57 @@ Edges = {
     "I->E8": ('down_right', (1, 0.767), (684, 350), (873, 495)),
     "E8->I": ('up_left', (-1, -0.767), (859, 515), (670, 370)),
 }
+# real shortest road distance to H1 
+# Since these are real distances and not guuesses,if the A star was only relying on distance,it would become Perfect A star
+# but there is also addition of traffic
+# This will be used in A star,Heurstic_Distance+Heuristic_Traffic=h 
+Heuristic = {
+    "A": 578, "B": 337, "C": 100, "D": 210, "E": 529, "F": 288,
+    "G": 51, "H": 161, "I": 142, "J": 252, "K": 681, "L": 440,
+    "M": 322, "F1": 587, "F2": 408, "F3": 236, "F4": 694, "F5": 424,
+    "F6": 173, "F7": 264, "F8": 206, "H1": 0, "E1": 696, "E2": 455,
+    "E3": 218, "E4": 328, "E5": 289, "E6": 240, "E7": 331, "E8": 380,
+    "E9": 431, "E10": 549, "E11": 790, "E12": 880, "E13": 777,
+}
+
+# This will be used in A star ,the values are the Distance it takes to reach that specific Node from the selected Node
+Neighbors_g = {
+    "A": {"E13": 199, "B": 241, "E1": 118, "F1": 93},
+    "B": {"A": 241, "C": 237, "E2": 118, "F": 151},
+    "C": {"B": 237, "D": 110, "E3": 118, "H1": 100},
+    "D": {"C": 110, "E5": 79, "E4": 118, "F3": 76},
+    "E": {"F2": 121, "F1": 58, "F4": 165},
+    "F": {"F2": 120, "F6": 115, "B": 151, "F5": 136},
+    "G": {"F6": 122, "H": 110, "H1": 51, "I": 91},
+    "H": {"G": 110, "E6": 79, "F3": 75, "F8": 45},
+    "I": {"J": 110, "G": 91, "M": 180, "F7": 122, "E8": 238},
+    "J": {"I": 110, "E7": 79, "F8": 46},
+    "K": {"E12": 199, "L": 241, "F4": 106, "E11": 109},
+    "L": {"K": 241, "M": 237, "F5": 135, "E10": 109, "F7": 176},
+    "M": {"L": 237, "I": 180, "E9": 109},
+    "F1": {"A": 93, "E": 58},
+    "F2": {"E": 121, "F": 120},
+    "F3": {"D": 76, "H": 75},
+    "F4": {"E": 165, "K": 106},
+    "F5": {"F": 136, "L": 135},
+    "F6": {"F": 115, "G": 122},
+    "F7": {"L": 176, "I": 122},
+    "F8": {"H": 45, "J": 46},
+    "H1": {"C": 100, "G": 51},
+    "E1": {"A": 118},
+    "E2": {"B": 118},
+    "E3": {"C": 118},
+    "E4": {"D": 118},
+    "E5": {"D": 79},
+    "E6": {"H": 79},
+    "E7": {"J": 79},
+    "E8": {"I": 238},
+    "E9": {"M": 109},
+    "E10": {"L": 109},
+    "E11": {"K": 109},
+    "E12": {"K": 199},
+    "E13": {"A": 199},
+}
 
 Car_Textures=[
     pygame.image.load("Textures/BlueCar.png").convert_alpha(),

@@ -8,7 +8,7 @@ pygame.init()
 screen=pygame.display.set_mode((867,650))
 from Graph import Nodes,Entrances,Destinations,Angles,Edges,Neighbors,Car_Textures
 from Functions import BFS,Random_Destinations_Entrances,Random_Spawn,Generate_Path
-from Classes import Cars
+from Classes import Cars,Ambulance
 from Constants import FRAME_CHANGE_MS, CARSPEED, CAR_SPAWN_TIMER
 
 Graph_Frame=pygame.image.load("Graph_Frame/Graph_frame.png").convert_alpha()
@@ -16,6 +16,8 @@ Frames=[]
 for i in range(1,25,1):
     Frames.append(pygame.image.load(f"Frames/frame_{i:02d}.png").convert())
 
+Ambulance_yes=False
+ambulance=None
 Frame_CurrentMS=0
 Frame_Number=1
 Graph_Frame_ON=False
@@ -37,6 +39,12 @@ while running:
                 else:
                     Graph_Frame_ON=True
     dt=clock.tick(60)
+    # Ambulance Spawn
+    if pygame.key.get_pressed()[pygame.K_a]:
+        Ambulance_yes=True
+    if Ambulance_yes:
+        if ambulance is None:
+             ambulance=Ambulance(CarsList)
     # Cars Calculations
     Car_SpawnTime_Current=Car_SpawnTime_Current+dt/1000
     if Car_SpawnTime_Current>=CAR_SPAWN_TIMER:
@@ -52,12 +60,19 @@ while running:
     if(Graph_Frame_ON):
         screen.blit(Graph_Frame,(0,0))
     # Drawing Cars
-    for car in CarsList:
-        car.Update_Location(dt)
-        car.Draw(screen)
+    for i in range(0,len(CarsList)):
+        CarsList[i].Update_Location(dt)
+        CarsList[i].Draw(screen)
     # "Destroying" reached Cars
     for i in range(len(CarsList)-1,-1,-1):
         if(CarsList[i].Reached()):
             CarsList.pop(i)
+    # Drawing and "Destroying" Ambulance
+    if Ambulance_yes==True:
+        ambulance.Update_Location(dt)
+        ambulance.Draw(screen)
+        if ambulance.Reached():
+            ambulance=None
+            Ambulance_yes=False
     pygame.display.flip()
 pygame.quit()
