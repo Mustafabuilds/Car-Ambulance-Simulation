@@ -6,7 +6,7 @@ from collections import deque
 
 pygame.init()
 screen=pygame.display.set_mode((867,650))
-from Graph import Nodes,Entrances,Destinations,Angles,Edges,Neighbors,Car_Textures
+from Graph import Nodes,Entrances,Destinations,Angles,Edges,Neighbors,Car_Textures,Intersection_Rects
 from Functions import BFS,Random_Destinations_Entrances,Random_Spawn,Generate_Path
 from Classes import Cars,Ambulance
 from Constants import FRAME_CHANGE_MS, CARSPEED, CAR_SPAWN_TIMER
@@ -22,13 +22,16 @@ Frame_CurrentMS=0
 Frame_Number=1
 Graph_Frame_ON=False
 running=True
+Vehicle_list=[]
 clock=pygame.time.Clock()
 dt=0
 Car_SpawnTime_Current=0
 CarsList=[]
+j=0#j will be used in indexing in VehicleList for when Ambulance is included or not 
 for i in range(random.randint(1,5)):
     CarsList.append(Cars())
 while running:
+    Vehicle_list=[] # Emptying it
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             running=False
@@ -43,14 +46,21 @@ while running:
     if pygame.key.get_pressed()[pygame.K_a]:
         Ambulance_yes=True
     if Ambulance_yes:
+        j=1
         if ambulance is None:
              ambulance=Ambulance(CarsList)
+        Vehicle_list.append(ambulance)
+    else:
+        j=0
     # Cars Calculations
     Car_SpawnTime_Current=Car_SpawnTime_Current+dt/1000
     if Car_SpawnTime_Current>=CAR_SPAWN_TIMER:
         Car_SpawnTime_Current=0
         for i in range(0,random.randint(0,1)):
                 CarsList.append(Cars())
+    # Vehicle Calculations
+    for car in CarsList:
+        Vehicle_list.append(car)
     # Drawing Frames and Graph_Frame
     Frame_CurrentMS+=dt
     if Frame_CurrentMS>=FRAME_CHANGE_MS:
@@ -60,19 +70,29 @@ while running:
     if(Graph_Frame_ON):
         screen.blit(Graph_Frame,(0,0))
     # Drawing Cars
-    for i in range(0,len(CarsList)):
-        CarsList[i].Update_Location(dt)
+    for i in range(len(CarsList)-1,-1,-1):
+        CarsList[i].Update_Location(dt,Vehicle_list)
+        if CarsList[i].ditch:
+            CarsList.pop(i)
+            Vehicle_list.pop(i+j)
+            continue
         CarsList[i].Draw(screen)
     # "Destroying" reached Cars
     for i in range(len(CarsList)-1,-1,-1):
-        if(CarsList[i].Reached()):
+        if CarsList[i].Reached():
             CarsList.pop(i)
     # Drawing and "Destroying" Ambulance
     if Ambulance_yes==True:
-        ambulance.Update_Location(dt)
-        ambulance.Draw(screen)
-        if ambulance.Reached():
-            ambulance=None
+        ambulance.Update_Location(dt,Vehicle_list)
+        if ambulance.ditch or ambulance.Reached():
             Ambulance_yes=False
+            ambulance=None
+        else:
+             ambulance.Draw(screen)
+    if Graph_Frame_ON:
+        for vehicle in Vehicle_list:
+            vehicle.DrawRect(screen)
+        for Rect in Intersection_Rects.values():
+            pygame.draw.rect(screen,(255,0,0),Rect,2)
     pygame.display.flip()
 pygame.quit()

@@ -207,10 +207,35 @@ Neighbors_g = {
     "E13": {"A": 199},
 }
 
+Diagnols=["L->F7", "F7->L", "F7->I", "I->F7", "I->E8", "E8->I"]
+
 Car_Textures=[
     pygame.image.load("Textures/BlueCar.png").convert_alpha(),
     pygame.image.load("Textures/RedCar.png").convert_alpha(),
     pygame.image.load("Textures/GreenCar.png").convert_alpha(),
     pygame.image.load("Textures/YellowCar.png").convert_alpha()
     ]
-Ambulance_Sprite=pygame.image.load("Textures/Ambulance.png").convert_alpha()
+
+Intersection_Rects = {
+    "A": pygame.Rect(169, 88, 60, 60),   # (199, 118)
+    "B": pygame.Rect(410, 88, 60, 60),   # (440, 118)
+    "C": pygame.Rect(647, 88, 60, 60),   # (677, 118)
+    "D": pygame.Rect(757, 88, 60, 60),   # (787, 118)
+    "E": pygame.Rect(169, 239, 60, 60),  # (199, 269)
+    "F": pygame.Rect(410, 239, 60, 60),  # (440, 269)
+    "G": pygame.Rect(647, 239, 60, 60),  # (677, 269)
+    "H": pygame.Rect(757, 239, 60, 60),  # (787, 269)
+    "I": pygame.Rect(647, 330, 60, 60),  # (677, 360)
+    "J": pygame.Rect(757, 330, 60, 60),  # (787, 360)
+    "K": pygame.Rect(169, 510, 60, 60),  # (199, 540)
+    "L": pygame.Rect(410, 510, 60, 60),  # (440, 540)
+    "M": pygame.Rect(647, 510, 60, 60),  # (677, 540)
+}
+
+# name : (rect, the intersection it belongs to)
+Guard_Rects = {
+    "I": (pygame.Rect(705, 360, 40, 45)),
+    "L": (pygame.Rect(468, 505, 37, 38)),
+}
+
+

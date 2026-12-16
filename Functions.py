@@ -2,7 +2,7 @@ from collections import deque
 import random
 from queue import PriorityQueue
 
-from Graph import Destinations,Entrances,Neighbors,Edges,Heuristic,Neighbors_g
+from Graph import Destinations,Entrances,Neighbors,Edges,Heuristic,Neighbors_g,Intersection_Rects
 
 
 def Random_Destinations_Entrances(Spawned_Entrance):
@@ -50,7 +50,7 @@ def BFS(Start,Goal): #Returns a path
 def Traffic(Edge,CarsList):
     No_Of_Cars=0
     for car in CarsList:
-        if Edge==f"{car.Path[car.i]}->{car.Path[car.i+1]}" or Edge==f"{car.Path[car.i+1]}->{car.Path[car.i]}":
+        if Edge==f"{car.Path[car.i]}->{car.Path[car.i+1]}" :
             No_Of_Cars=No_Of_Cars+1
     return No_Of_Cars
 def Astar(Start,Goal,CarsList):
@@ -84,13 +84,15 @@ def Astar(Start,Goal,CarsList):
             All_g[node]=g
             p_queue.put((g+h,node,g,h))# This g is the g of the node which discovered this node
             Came_From[node]=Node[1]
-        
-
-
-
-
-                
-
-        
-
-
+def Intersection_collide(Car_Rect):
+    for i in Intersection_Rects.keys():
+        if Car_Rect.colliderect(Intersection_Rects[i]):
+            return (True,i)
+    return (False,0)
+def Intersection_allow(Current_Car,VehicleList,i):
+    for car in VehicleList:
+        if car.Rect.colliderect(Intersection_Rects[i]):
+            if car==Current_Car:
+                continue
+            return False            
+    return True
