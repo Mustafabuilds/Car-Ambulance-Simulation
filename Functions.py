@@ -2,7 +2,7 @@ from collections import deque
 import random
 from queue import PriorityQueue
 
-from Graph import Destinations,Entrances,Neighbors,Edges,Heuristic,Neighbors_g,Intersection_Rects
+from Graph import Destinations,Entrances,Neighbors,Edges,Heuristic,Neighbors_g,Intersection_Rects,Guard_Rects
 
 
 def Random_Destinations_Entrances(Spawned_Entrance):
@@ -87,12 +87,95 @@ def Astar(Start,Goal,CarsList):
 def Intersection_collide(Car_Rect):
     for i in Intersection_Rects.keys():
         if Car_Rect.colliderect(Intersection_Rects[i]):
-            return (True,i)
+            if i=="J":
+                if Car_Rect.colliderect(Guard_Rects["I_right"]):
+                    return (True,"I_right","Intersection Guard")        
+            return (True,i,"Intersection")
+    for i in Guard_Rects.keys():
+        if Car_Rect.colliderect(Guard_Rects[i]):
+            return (True,i,"Intersection Guard")
     return (False,0)
-def Intersection_allow(Current_Car,VehicleList,i):
-    for car in VehicleList:
-        if car.Rect.colliderect(Intersection_Rects[i]):
-            if car==Current_Car:
-                continue
-            return False            
+def Intersection_allow(Current_Car,VehicleList,i,Which_one):
+    if Which_one=="Intersection":
+        if i=="I":
+            for car in VehicleList:
+                if car.Rect.colliderect(Intersection_Rects["I"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["I_down"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["I_right"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+        elif i=="L":
+            for car in VehicleList:
+                if car.Rect.colliderect(Intersection_Rects["L"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_up"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_right"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_right_down"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+        else:   
+             for car in VehicleList:
+                 if car.Rect.colliderect(Intersection_Rects[i]):
+                     if car==Current_Car:
+                         continue
+                     return False
+    elif Which_one=="Intersection Guard":
+        if i=="I_down" or i=="I_right":
+             for car in VehicleList:
+                if car.Rect.colliderect(Intersection_Rects["I"]):
+                     if car==Current_Car:
+                        continue
+                     return False
+             for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["I_down"]):
+                     if car==Current_Car:
+                        continue
+                     return False
+             for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["I_right"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+        elif i=="L_up" or i=="L_right" or "L_right_down":
+            for car in VehicleList:
+                if car.Rect.colliderect(Intersection_Rects["L"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_up"]):
+                    if car==Current_Car:
+                      continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_right"]):
+                    if car==Current_Car:
+                        continue
+                    return False
+            for car in VehicleList:
+                if car.Rect.colliderect(Guard_Rects["L_right_down"]):
+                    if car==Current_Car:
+                        continue
+                    return False
     return True

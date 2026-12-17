@@ -6,7 +6,7 @@ from collections import deque
 
 pygame.init()
 screen=pygame.display.set_mode((867,650))
-from Graph import Nodes,Entrances,Destinations,Angles,Edges,Neighbors,Car_Textures,Intersection_Rects
+from Graph import Nodes,Entrances,Destinations,Angles,Edges,Neighbors,Car_Textures,Intersection_Rects,Guard_Rects
 from Functions import BFS,Random_Destinations_Entrances,Random_Spawn,Generate_Path
 from Classes import Cars,Ambulance
 from Constants import FRAME_CHANGE_MS, CARSPEED, CAR_SPAWN_TIMER
@@ -72,6 +72,7 @@ while running:
     # Drawing Cars
     for i in range(len(CarsList)-1,-1,-1):
         CarsList[i].Update_Location(dt,Vehicle_list)
+        CarsList[i].Stuck_Ghost(dt)
         if CarsList[i].ditch:
             CarsList.pop(i)
             Vehicle_list.pop(i+j)
@@ -93,6 +94,8 @@ while running:
         for vehicle in Vehicle_list:
             vehicle.DrawRect(screen)
         for Rect in Intersection_Rects.values():
+            pygame.draw.rect(screen,(255,0,0),Rect,2)
+        for Rect in Guard_Rects.values():
             pygame.draw.rect(screen,(255,0,0),Rect,2)
     pygame.display.flip()
 pygame.quit()

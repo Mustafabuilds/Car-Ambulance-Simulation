@@ -217,25 +217,26 @@ Car_Textures=[
     ]
 
 Intersection_Rects = {
-    "A": pygame.Rect(169, 88, 60, 60),   # (199, 118)
-    "B": pygame.Rect(410, 88, 60, 60),   # (440, 118)
-    "C": pygame.Rect(647, 88, 60, 60),   # (677, 118)
-    "D": pygame.Rect(757, 88, 60, 60),   # (787, 118)
-    "E": pygame.Rect(169, 239, 60, 60),  # (199, 269)
-    "F": pygame.Rect(410, 239, 60, 60),  # (440, 269)
-    "G": pygame.Rect(647, 239, 60, 60),  # (677, 269)
-    "H": pygame.Rect(757, 239, 60, 60),  # (787, 269)
-    "I": pygame.Rect(647, 330, 60, 60),  # (677, 360)
-    "J": pygame.Rect(757, 330, 60, 60),  # (787, 360)
-    "K": pygame.Rect(169, 510, 60, 60),  # (199, 540)
-    "L": pygame.Rect(410, 510, 60, 60),  # (440, 540)
-    "M": pygame.Rect(647, 510, 60, 60),  # (677, 540)
+    "A": pygame.Rect(175, 94, 48, 48),    # (199, 118)
+    "B": pygame.Rect(416, 94, 48, 48),    # (440, 118)
+    "C": pygame.Rect(653, 94, 48, 48),    # (677, 118)
+    "D": pygame.Rect(763, 94, 48, 48),    # (787, 118)
+    "E": pygame.Rect(175, 245, 48, 48),   # (199, 269)
+    "F": pygame.Rect(416, 245, 48, 48),   # (440, 269)
+    "G": pygame.Rect(653, 245, 48, 46),   # (677, 269)
+    "H": pygame.Rect(763, 245, 48, 48),   # (787, 269)
+    "I": pygame.Rect(653, 336, 48, 48),   # (677, 360)
+    "J": pygame.Rect(763, 336, 48, 48),   # (787, 360)
+    "K": pygame.Rect(175, 516, 48, 48),   # (199, 540)
+    "L": pygame.Rect(416, 516, 48, 48),   # (440, 540)
+    "M": pygame.Rect(653, 516, 48, 48),   # (677, 540)
 }
-
 # name : (rect, the intersection it belongs to)
 Guard_Rects = {
-    "I": (pygame.Rect(705, 360, 40, 45)),
-    "L": (pygame.Rect(468, 505, 37, 38)),
+    "L_up":    pygame.Rect(416, 486, 48, 30),   # touches the top edge of L (y=516)
+    "L_right": pygame.Rect(464, 516, 56, 24),   # touches the right edge of L (x=464), upper lane only
+    "I_down":  pygame.Rect(653, 384, 48, 30),   # touches the bottom edge of I (y=384)
+    "I_right": pygame.Rect(701, 360, 62, 24),   # touches the right edge of I (x=701), bottom lane only
+    "L_right_down": pygame.Rect(464, 540, 24, 24),   # right edge of L, lower lane only
 }
-
 
